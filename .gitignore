@@ -1,0 +1,5 @@
+data/
+dashboard.html
+*.plain.html
+.DS_Store
+._*
