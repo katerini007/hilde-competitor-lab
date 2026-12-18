@@ -27,7 +27,7 @@ button:hover{background:#9A7B4F}
 const SALT="${b64(salt)}",IV="${b64(iv)}",CT="${b64(ct)}",ITER=${ITER};
 const dec=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const e=document.getElementById('e');e.textContent='Decrypting…';
-try{const bk=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value),'PBKDF2',false,['deriveKey']);
+try{const bk=await crypto.subtle.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:dec(SALT),iterations:ITER,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['decrypt']);
 const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(IV)},k,dec(CT));
 const html=new TextDecoder().decode(pt);document.open();document.write(html);document.close();
